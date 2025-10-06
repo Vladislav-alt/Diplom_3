@@ -1,0 +1,4 @@
+Создание пользователя: testuser5068@yahoo.com
+Статус код: 200
+Ответ: {"success":true,"user":{"email":"testuser5068@yahoo.com","name":"Stefanie"},"accessToken":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTJmZDgzODJkN2VkMDAxYzUyMmQ2NCIsImlhdCI6MTc1OTcwNjQ5OSwiZXhwIjoxNzU5NzA3Njk5fQ.JjiDdLpKnq8gRCIhm4Mu-toxoL8IrD92mYAgMXMmFtw","refreshToken":"382d161b1e810124bff8a4c20b86051032c505826fc62130dbaa2b597854b95fe301c5e9b3723898"}
+Пользователь удален через API

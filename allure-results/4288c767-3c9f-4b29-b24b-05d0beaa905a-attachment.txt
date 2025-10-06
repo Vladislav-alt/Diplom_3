@@ -1,0 +1,11 @@
+Создание пользователя: testuser5995@hotmail.com
+Статус код: 200
+Ответ: {"success":true,"user":{"email":"testuser5995@hotmail.com","name":"Isaac"},"accessToken":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTJmZmNhODJkN2VkMDAxYzUyMmQ5YyIsImlhdCI6MTc1OTcwNzA4MiwiZXhwIjoxNzU5NzA4MjgyfQ.PJ8A33gJgvoBFz0PmU5Yh43W_8ZUpn8m1YK5tMAily0","refreshToken":"263253bd65b559cf9af28b12afb3165ebf5c96e71b6eedc65c5e900bb45f9deb9112442bc465b3d5"}
+Кнопка выхода: Найден
+Кнопка истории заказов: Найден
+Поле имени: Найден
+Поле email: Не найден
+Кнопка сохранения: Найден
+Любой элемент профиля: Найден
+Найдены ключевые элементы: ['Кнопка выхода', 'Кнопка истории заказов', 'Любой элемент профиля']
+Пользователь удален через API

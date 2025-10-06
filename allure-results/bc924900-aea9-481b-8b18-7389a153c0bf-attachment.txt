@@ -1,0 +1,4 @@
+Создание пользователя: testuser5943@hotmail.com
+Статус код: 200
+Ответ: {"success":true,"user":{"email":"testuser5943@hotmail.com","name":"Jacob"},"accessToken":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTJmZjQ3ODJkN2VkMDAxYzUyMmQ4YSIsImlhdCI6MTc1OTcwNjk1MSwiZXhwIjoxNzU5NzA4MTUxfQ.vv0Ot5SYo6EYhUfWqO2iu4_pTo3LTuWhifV8g_kDeO4","refreshToken":"ef0b11a0c07d8991ff9bc8bfff938dbee55db9408d29044334cd868588264130316faa31e31d3e21"}
+Пользователь удален через API

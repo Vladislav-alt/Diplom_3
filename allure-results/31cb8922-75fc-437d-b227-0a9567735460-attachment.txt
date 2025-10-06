@@ -1,0 +1,4 @@
+Создание пользователя: testuser3904@gmail.com
+Статус код: 200
+Ответ: {"success":true,"user":{"email":"testuser3904@gmail.com","name":"Kaitlyn"},"accessToken":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTJmZThhODJkN2VkMDAxYzUyMmQ3ZiIsImlhdCI6MTc1OTcwNjc2MiwiZXhwIjoxNzU5NzA3OTYyfQ.Eqj2kRQXW7K7P7BU1njo7k_opHKGyAX8J0FKgIAoYJo","refreshToken":"638d10bc36b924301d006d555b2aca52e68e7464c90061002b26680ad97b2980b90a01d31d8bbab5"}
+Пользователь удален через API

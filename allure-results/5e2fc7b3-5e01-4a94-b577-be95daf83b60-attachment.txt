@@ -1,0 +1,6 @@
+Создание пользователя: testuser2473@gmail.com
+Статус код: 200
+Ответ: {"success":true,"user":{"email":"testuser2473@gmail.com","name":"Ryan"},"accessToken":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTJmZmI3ODJkN2VkMDAxYzUyMmQ5OSIsImlhdCI6MTc1OTcwNzA2MywiZXhwIjoxNzU5NzA4MjYzfQ.nO3eEtEmkhvLdx0L-vXGb6YDO5ghkcr8G9QWUD5F0P0","refreshToken":"a401af19353e8e81a127fe2708b35f217704f1a0e703eb4183606336e47e58b2d97870fd8b9e7d51"}
+Найден элемент: ('xpath', '//button[contains(text(), "Выход")]')
+Найден элемент: ('xpath', '//a[contains(text(), "История заказов")]')
+Пользователь удален через API
