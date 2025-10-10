@@ -1,13 +1,15 @@
 import allure
-import time
+import logging
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import TimeoutException
 from pages.base_page import BasePage
 from locators.burger_constructor_page_locators import MainPageLocators
 
-class MainPage(BasePage):
-    """
-    Page Object главной страницы конструктора Stellar Burgers.
-    """
+logger = logging.getLogger(__name__)
 
+
+class MainPage(BasePage):
     @allure.step('Нажать на кнопку "Личный кабинет"')
     def click_on_personal_acc_button(self):
         self.page_loading_wait()
@@ -28,7 +30,7 @@ class MainPage(BasePage):
         self.page_loading_wait()
         self.click_on_element(MainPageLocators.BTN_LOGIN_MAIN)
 
-    @allure.step('Нажать на изображение первого ингредиента')
+    @allure.step('Нажать на изображение ингредиента')
     def click_on_first_ingredient(self):
         self.page_loading_wait()
         self.click_on_element(MainPageLocators.INGREDIENT)
@@ -46,24 +48,32 @@ class MainPage(BasePage):
     @allure.step('Перетащить булку в конструктор бургера')
     def drop_bun_into_order_sector(self):
         self.page_loading_wait()
+        
+        WebDriverWait(self.driver, 15).until(
+            EC.presence_of_element_located(MainPageLocators.INGREDIENT)
+        )
+        
         source_element = self.wait_and_find_element(MainPageLocators.INGREDIENT)
         target_element = self.wait_and_find_element(MainPageLocators.CONSTRUCTOR_BASKET)
         self.drag_and_drop_element(source_element, target_element)
-        time.sleep(2)
+        
+        WebDriverWait(self.driver, 10).until(
+            lambda driver: self.get_counter_number() != "0"
+        )
 
     @allure.step('Получить значение счётчика ингредиента')
     def get_counter_number(self):
         try:
-            counter = self.wait_and_find_element(MainPageLocators.INGREDIENT_COUNTER)
+            counter = self.wait_and_find_element(MainPageLocators.INGREDIENT_COUNTER, timeout=5)
             return counter.text
-        except:
+        except TimeoutException:
             return "0"
 
     @allure.step('Получить заголовок модального окна ингредиента')
     def get_title_text_detail_ingredient_screen(self):
         return self.get_text_on_element(MainPageLocators.WINDOW_WITH_DETAILS_TITLE)
 
-    @allure.step('Получить текст подтверждения успешного заказа')
+    @allure.step('Получить текст подтверждения заказа')
     def get_successful_text_popup_order_screen(self):
         return self.get_text_on_element(MainPageLocators.WINDOW_ORDER_TITLE)
 
@@ -80,16 +90,21 @@ class MainPage(BasePage):
     def get_order_number(self):
         try:
             return self.get_text_on_element(MainPageLocators.WINDOW_ORDER_NUMBER)
-        except:
+        except TimeoutException:
             return "0000"
 
     @allure.step("Дождаться окончания загрузки")
     def wait_for_loading_animation_end(self, timeout=30):
         try:
             self.wait_for_element_disappear(MainPageLocators.IMG_LOADING_ANIMATION, timeout)
-        except:
-            pass
+        except TimeoutException:
+            logger.debug("Анимация загрузки не исчезла в течение таймаута")
 
-    @allure.step('Ожидание полной загрузки главной страницы')
+    @allure.step('Ожидание загрузки главной страницы')
     def wait_home_page_loading(self):
         self.wait_element_loading(MainPageLocators.TITLE)
+
+    @allure.step("Проверить, что пользователь авторизован")
+    def is_user_authorized(self):
+        return self.is_element_present(MainPageLocators.LK_BUTTON, timeout=5) and \
+               not self.is_element_present(MainPageLocators.BTN_LOGIN_MAIN, timeout=2)

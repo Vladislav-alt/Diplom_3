@@ -3,7 +3,7 @@ class Url:
     Константы с URL-адресами веб-приложения и его API.
     """
 
-    MAIN_URL = 'https://stellarburgers.nomoreparties.site'
+    MAIN_URL = 'https://stellarburgers.education-services.ru'
     """Главная страница приложения."""
 
     # Веб-страницы

@@ -1,6 +1,0 @@
-Создание пользователя: testuser3348@yahoo.com
-Статус код: 200
-Ответ: {"success":true,"user":{"email":"testuser3348@yahoo.com","name":"Katherine"},"accessToken":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTJmZmE0ODJkN2VkMDAxYzUyMmQ5NiIsImlhdCI6MTc1OTcwNzA0NCwiZXhwIjoxNzU5NzA4MjQ0fQ._4u08XsFKBpLkX7fDfzgciftUMNspolAB0PapfHRVLs","refreshToken":"b9ff3d61ecdd72caa49701602e125d7135e266c7c9764213b539ba4ab777d9ba829916ef3fc9034a"}
-Найден элемент: ('xpath', '//button[contains(text(), "Выход")]')
-Найден элемент: ('xpath', '//a[contains(text(), "История заказов")]')
-Пользователь удален через API

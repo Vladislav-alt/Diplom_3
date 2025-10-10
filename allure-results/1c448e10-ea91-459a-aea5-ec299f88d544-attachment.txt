@@ -1,4 +1,0 @@
-Создание пользователя: testuser3042@yahoo.com
-Статус код: 200
-Ответ: {"success":true,"user":{"email":"testuser3042@yahoo.com","name":"Kyle"},"accessToken":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTJmZjM1ODJkN2VkMDAxYzUyMmQ4NyIsImlhdCI6MTc1OTcwNjkzMywiZXhwIjoxNzU5NzA4MTMzfQ.d8vt54CniUoKMHrP22VptB-TmllQxO5w7JsTGp5AP1E","refreshToken":"52ccfc9794ec2d252db341acd32120340b772a1a49b992cf67d8d80bf87ce850aabc1fe03c43edb0"}
-Пользователь удален через API

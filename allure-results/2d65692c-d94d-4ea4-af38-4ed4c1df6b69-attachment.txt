@@ -1,4 +1,0 @@
-Создание пользователя: testuser8527@hotmail.com
-Статус код: 200
-Ответ: {"success":true,"user":{"email":"testuser8527@hotmail.com","name":"Randall"},"accessToken":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTJmZDVhODJkN2VkMDAxYzUyMmQ1YyIsImlhdCI6MTc1OTcwNjQ1OCwiZXhwIjoxNzU5NzA3NjU4fQ.Ik8UV0AJcmR926FSDNK3bgWss48tjMXMfaW3hIFb_E0","refreshToken":"211fe375c0da7c3b6af73d320a75a6c3e17f427097aa76606b61689852b66fe150921c324cb47521"}
-Пользователь удален через API

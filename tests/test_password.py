@@ -1,3 +1,4 @@
+from tests.data.test_data import INVALID_EMAILS
 import allure
 from pages.login_page import LoginPage
 from pages.password_pages import PasswordPage
@@ -44,7 +45,7 @@ class TestPasswordPage:
     @allure.title("Проверка ввода невалидного email для восстановления")
     def test_recover_password_with_invalid_email(self, to_forgot_password_page):
         page = PasswordPage(to_forgot_password_page)
-        page.fill_email_input("invalid-email")
+        page.fill_email_input(INVALID_EMAILS[0])
         page.click_on_recover_button()
 
         current_url = page.get_current_url().rstrip("/")

@@ -7,10 +7,6 @@ from locators.burger_constructor_page_locators import MainPageLocators
 
 
 class TestMainFeatures:
-    """
-    Тесты основной функциональности конструктора бургера.
-    """
-
     @allure.title('Проверка перехода по клику на "Конструктор"')
     def test_click_constructor_button(self, driver):
         page = MainPage(driver)

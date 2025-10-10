@@ -2,11 +2,8 @@ import allure
 from pages.base_page import BasePage
 from locators.password_pages_locators import PasswordLocators
 
-class PasswordPage(BasePage):
-    """
-    Page Object страниц восстановления пароля.
-    """
 
+class PasswordPage(BasePage):
     @allure.step('Ввести email для восстановления пароля')
     def fill_email_input(self, email: str):
         self.send_keys_to_input(PasswordLocators.INPUT_EMAIL, email)
@@ -21,7 +18,7 @@ class PasswordPage(BasePage):
             placeholder = self.get_attribute(PasswordLocators.CODE_INPUT, "placeholder")
             if placeholder:
                 return placeholder
-        except:
+        except Exception:
             pass
         
         return self.get_text_on_element(PasswordLocators.LABEL_CODE_HINT)

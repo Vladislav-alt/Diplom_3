@@ -1,4 +1,0 @@
-Создание пользователя: testuser4575@gmail.com
-Статус код: 200
-Ответ: {"success":true,"user":{"email":"testuser4575@gmail.com","name":"James"},"accessToken":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTJmZjZmODJkN2VkMDAxYzUyMmQ5MCIsImlhdCI6MTc1OTcwNjk5MSwiZXhwIjoxNzU5NzA4MTkxfQ.CxGbjfHXa3opb91bIGkhrHhXsWN9DOVY0CbERlyxfNE","refreshToken":"f1234b29f1b4862be1ec9ec3cd908b8e122675d3c25805df598bd0c18b9feb366d343a84574bdc78"}
-Пользователь удален через API
