@@ -120,9 +120,7 @@ def login(driver, new_user):
         password = new_user["user_body"]["password"]
         login_page.authorize_user(email, password)
 
-        WebDriverWait(driver, 15).until(
-            EC.visibility_of_element_located(MainPageLocators.LK_BUTTON)
-        )
+        page.wait_for_element_visible(MainPageLocators.LK_BUTTON)
         return driver
 
 
@@ -137,7 +135,7 @@ def to_personal_page(login):
 
         page.click_on_personal_acc_button()
 
-        WebDriverWait(page.driver, 15).until(EC.url_contains("/account"))
+        page.wait_for_url_contains("/account")
         return login
 
 

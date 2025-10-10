@@ -1,7 +1,5 @@
 import allure
 import logging
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
 from pages.base_page import BasePage
 from locators.burger_constructor_page_locators import MainPageLocators
@@ -49,16 +47,15 @@ class MainPage(BasePage):
     def drop_bun_into_order_sector(self):
         self.page_loading_wait()
         
-        WebDriverWait(self.driver, 15).until(
-            EC.presence_of_element_located(MainPageLocators.INGREDIENT)
-        )
+        self.wait_for_element_present(MainPageLocators.INGREDIENT)
         
         source_element = self.wait_and_find_element(MainPageLocators.INGREDIENT)
         target_element = self.wait_and_find_element(MainPageLocators.CONSTRUCTOR_BASKET)
         self.drag_and_drop_element(source_element, target_element)
         
-        WebDriverWait(self.driver, 10).until(
-            lambda driver: self.get_counter_number() != "0"
+        self.wait_until(
+            lambda driver: self.get_counter_number() != "0",
+            timeout=10
         )
 
     @allure.step('Получить значение счётчика ингредиента')
@@ -108,3 +105,8 @@ class MainPage(BasePage):
     def is_user_authorized(self):
         return self.is_element_present(MainPageLocators.LK_BUTTON, timeout=5) and \
                not self.is_element_present(MainPageLocators.BTN_LOGIN_MAIN, timeout=2)
+
+    @allure.step("Закрыть окно деталей ингредиента и дождаться исчезновения")
+    def close_ingredient_details_and_wait(self):
+        self.click_on_close_button_details_ingredient_screen()
+        self.wait_element_invisible(MainPageLocators.WINDOW_WITH_DETAILS_TITLE)

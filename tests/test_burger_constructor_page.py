@@ -3,7 +3,6 @@ from pages.burger_constructor_page import MainPage
 from pages.feed_page import OrderFeedPage
 from utils.data import ExpectedText
 from utils.urls import Url
-from locators.burger_constructor_page_locators import MainPageLocators
 
 
 class TestMainFeatures:
@@ -36,8 +35,7 @@ class TestMainFeatures:
     def test_close_ingredient_details_by_close_button(self, driver):
         page = MainPage(driver)
         page.click_on_first_ingredient()
-        page.click_on_close_button_details_ingredient_screen()
-        page.wait_element_invisible(MainPageLocators.WINDOW_WITH_DETAILS_TITLE)
+        page.close_ingredient_details_and_wait()
 
     @allure.title("Проверка увеличения счетчика ингредиентов")
     def test_add_ingredient_in_order_counter_increase(self, driver):

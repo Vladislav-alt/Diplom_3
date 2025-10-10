@@ -1,6 +1,4 @@
 import allure
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 from pages.burger_constructor_page import MainPage
 from locators.login_page_locators import LoginPageLocators
 from locators.burger_constructor_page_locators import MainPageLocators
@@ -14,9 +12,7 @@ class LoginPage(MainPage):
         self.send_keys_to_input(LoginPageLocators.INPUT_PASSWORD, password)
         self.click_on_element(LoginPageLocators.BTN_LOGIN)
 
-        WebDriverWait(self.driver, 15).until(
-            EC.visibility_of_element_located(MainPageLocators.LK_BUTTON)
-        )
+        self.wait_for_element_visible(MainPageLocators.LK_BUTTON)
 
     @allure.step('Нажать на кнопку "Восстановить пароль"')
     def click_on_forgot_password_button(self):

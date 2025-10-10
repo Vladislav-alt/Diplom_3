@@ -4,7 +4,6 @@ from pages.login_page import LoginPage
 from pages.password_pages import PasswordPage
 from utils.data import ExpectedText
 from utils.urls import Url
-from locators.password_pages_locators import PasswordLocators
 
 
 class TestPasswordPage:

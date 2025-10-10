@@ -1,7 +1,5 @@
 import allure
 import pytest
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 from pages.profile_page import ProfilePage
 from pages.burger_constructor_page import MainPage
 from utils.urls import Url
@@ -20,7 +18,7 @@ class TestProfilePage:
 
         page.click_on_personal_acc_button()
 
-        WebDriverWait(page.driver, 15).until(EC.url_contains("/account"))
+        page.wait_for_url_contains("/account")
 
         current_url = page.get_current_url()
         assert "/account" in current_url, f"URL не содержит /account: {current_url}"
@@ -30,7 +28,7 @@ class TestProfilePage:
         page = ProfilePage(to_personal_page)
         page.click_on_order_history_button()
 
-        WebDriverWait(page.driver, 15).until(EC.url_contains("/account/order-history"))
+        page.wait_for_url_contains("/account/order-history")
 
         current_url = page.get_current_url()
         assert (

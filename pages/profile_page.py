@@ -1,7 +1,5 @@
 import allure
 import logging
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 from locators.profile_page_locators import ProfilePageLocators
 from pages.burger_constructor_page import MainPage
 
@@ -18,15 +16,11 @@ class ProfilePage(MainPage):
     def click_on_logout_button(self):
         self.page_loading_wait()
         
-        
-        self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
+        self.execute_script("window.scrollTo(0, document.body.scrollHeight);")
         
         self.click_on_element(ProfilePageLocators.BTN_LOGOUT)
         
-        
-        WebDriverWait(self.driver, 15).until(
-            EC.url_contains("/login")
-        )
+        self.wait_for_url_contains("/login")
         self.wait_for_element(ProfilePageLocators.TEXT_LOGIN, timeout=10)
 
     @allure.step("Проверить, что отображается страница профиля")

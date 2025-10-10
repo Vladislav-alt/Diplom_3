@@ -19,6 +19,12 @@ class BasePage:
             EC.visibility_of_element_located(locator)
         )
 
+    @allure.step("Ожидать видимость элемента: {locator}")
+    def wait_for_element_visible(self, locator, timeout=10):
+        return WebDriverWait(self.driver, timeout).until(
+            EC.visibility_of_element_located(locator)
+        )
+
     @allure.step("Ожидать исчезновение элемента: {locator}")
     def wait_element_invisible(self, locator, timeout=10):
         return WebDriverWait(self.driver, timeout).until(
@@ -42,6 +48,10 @@ class BasePage:
     def wait_url_change(self, old_url, timeout=5):
         return WebDriverWait(self.driver, timeout).until(EC.url_changes(old_url))
 
+    @allure.step("Ожидать, что URL содержит текст: {text}")
+    def wait_for_url_contains(self, text, timeout=10):
+        return WebDriverWait(self.driver, timeout).until(EC.url_contains(text))
+
     def get_current_url(self):
         return self.driver.current_url
 
@@ -60,9 +70,7 @@ class BasePage:
         element = self.wait_and_find_element(locator)
         if clear_first:
             element.clear()
-            WebDriverWait(self.driver, 5).until(
-                EC.element_to_be_clickable(locator)
-            )
+            self.wait_for_element_clickable(locator, timeout=5)
         element.send_keys(keys)
 
     @allure.step("Получить атрибут: {attribute} элемента: {locator}")
@@ -97,3 +105,23 @@ class BasePage:
             return True
         except TimeoutException:
             return False
+
+    @allure.step("Ожидать присутствие элемента: {locator}")
+    def wait_for_element_present(self, locator, timeout=10):
+        return WebDriverWait(self.driver, timeout).until(
+            EC.presence_of_element_located(locator)
+        )
+
+    @allure.step("Ожидать кликабельность элемента: {locator}")
+    def wait_for_element_clickable(self, locator, timeout=10):
+        return WebDriverWait(self.driver, timeout).until(
+            EC.element_to_be_clickable(locator)
+        )
+
+    @allure.step("Выполнить скрипт: {script}")
+    def execute_script(self, script, *args):
+        return self.driver.execute_script(script, *args)
+
+    @allure.step("Ожидать выполнения условия: {condition}")
+    def wait_until(self, condition, timeout=10, message=""):
+        return WebDriverWait(self.driver, timeout).until(condition, message)

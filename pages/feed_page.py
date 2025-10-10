@@ -5,6 +5,10 @@ from locators.burger_constructor_page_locators import MainPageLocators
 
 
 class OrderFeedPage(MainPage):
+    def __init__(self, driver):
+        super().__init__(driver)
+        self.locators = OrderFeedPageLocators
+
     @allure.step("Получить общее количество выполненных заказов")
     def get_number_of_all_orders_counter(self) -> int:
         text = self.wait_and_find_element(
@@ -30,3 +34,15 @@ class OrderFeedPage(MainPage):
     def get_order_number_from_modal(self) -> str:
         order_num = self.wait_and_find_element(MainPageLocators.WINDOW_ORDER_NUMBER)
         return order_num.text
+
+    @allure.step("Ожидать видимость счетчика всех заказов")
+    def wait_for_all_time_counter_visible(self, timeout=10):
+        self.wait_for_element_visible(OrderFeedPageLocators.ALL_ORDERS_COUNTER, timeout)
+
+    @allure.step("Ожидать видимость счетчика заказов за сегодня")
+    def wait_for_today_counter_visible(self, timeout=10):
+        self.wait_for_element_visible(OrderFeedPageLocators.TODAY_ORDERS_COUNTER, timeout)
+
+    @allure.step("Ожидать видимость списка заказов в работе")
+    def wait_for_working_order_list_visible(self, timeout=10):
+        self.wait_for_element_visible(OrderFeedPageLocators.ORDER_IN_WORK, timeout)
