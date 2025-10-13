@@ -1,0 +1,2 @@
+[32mINFO    [0m ui-tests:conftest.py:78 Создание пользователя: testuser4206@hotmail.com
+[32mINFO    [0m ui-tests:conftest.py:100 Пользователь удалён через API

@@ -1,0 +1,2 @@
+[32mINFO    [0m ui-tests:conftest.py:81 Создание пользователя: testuser1926@gmail.com
+[32mINFO    [0m ui-tests:conftest.py:103 Пользователь удалён через API
