@@ -57,21 +57,13 @@ class TestProfilePage:
         current_url = page.get_current_url()
         assert "/account" in current_url, f"Неверный URL: {current_url}"
 
-        elements_status = page.check_profile_elements_presence()
+        has_key_elements, elements_status = page.check_key_profile_elements_presence()
 
-        key_elements_found = [
-            desc
-            for desc, status in elements_status.items()
-            if status
-            and any(keyword in desc for keyword in ["выхода", "истории", "элемент"])
-        ]
+        assert has_key_elements, f"Не найдены ключевые элементы профиля. Статус: {elements_status}"
 
-        assert (
-            len(key_elements_found) > 0
-        ), f"Не найдены ключевые элементы профиля. Статус: {elements_status}"
-
-        allure.attach(
-            "\n".join(key_elements_found),
-            name="Найденные ключевые элементы профиля",
-            attachment_type=allure.attachment_type.TEXT,
-        )
+        if has_key_elements:
+            allure.attach(
+                str(elements_status),
+                name="Статус элементов профиля",
+                attachment_type=allure.attachment_type.TEXT,
+            )

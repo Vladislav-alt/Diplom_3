@@ -63,3 +63,16 @@ class ProfilePage(MainPage):
                 logger.debug(f"Ошибка при поиске {description}: {e}")
 
         return elements_status
+
+    @allure.step("Проверить наличие ключевых элементов профиля")
+    def check_key_profile_elements_presence(self):
+        elements_status = self.check_profile_elements_presence()
+        
+        key_elements_found = [
+            desc
+            for desc, status in elements_status.items()
+            if status
+            and any(keyword in desc for keyword in ["выхода", "истории", "элемент"])
+        ]
+        
+        return len(key_elements_found) > 0, elements_status
